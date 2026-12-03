@@ -1,9 +1,6 @@
 # Internship tracker
 
-Reads internship confirmation and status emails from Gmail (read-only) and turns them into a tracker. Runs entirely in the browser: no backend, no AI. Company names and statuses are extracted with plain regex rules in `src/lib/parse.ts`.
-
-Design: `docs/superpowers/specs/2026-12-01-gmail-internship-tracker-design.md`
-
+Tracks internship application and status using nothing but the confirmation emails received post-application. No backend, AND NO≈ AI; straight regex rules in `src/lib/parse.ts`.
 ## One-time Google setup (~10 min)
 
 1. Go to https://console.cloud.google.com and create a project.
