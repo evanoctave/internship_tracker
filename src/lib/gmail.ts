@@ -6,7 +6,7 @@ import type { RawEmail } from './parse'
 const SCOPE = 'https://www.googleapis.com/auth/gmail.readonly'
 const API = 'https://gmail.googleapis.com/gmail/v1/users/me'
 
-// Minimal types for the bits of the GIS library we use.
+// Minimal types for the bits of the GIS library
 interface TokenResponse {
   access_token?: string
   error?: string
@@ -42,7 +42,7 @@ export function isGisLoaded(): boolean {
   return !!window.google?.accounts?.oauth2
 }
 
-// Opens Google's consent popup and resolves with an access token.
+// resolves consent with an access token
 export function requestToken(): Promise<string> {
   const id = clientId()
   if (!id) return Promise.reject(new Error('VITE_GOOGLE_CLIENT_ID is not set in .env.local'))
@@ -64,7 +64,7 @@ export function requestToken(): Promise<string> {
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
-// GET with exponential backoff on 429/5xx: 500 ms, 1 s, 2 s, then give up.
+// GET with exponential backoff on 429/5xx: 500 ms, 1 s, 2 s, then stop
 async function gmailGet<T>(token: string, url: string): Promise<T> {
   const delays = [500, 1000, 2000]
   for (let attempt = 0; ; attempt++) {

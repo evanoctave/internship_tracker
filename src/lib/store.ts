@@ -80,7 +80,7 @@ function time(iso: string): number {
   return new Date(iso).getTime()
 }
 
-// Latest application at this company that was applied on or before `date`;
+// Latest application at this company that was applied on or before `date`
 // falls back to the latest one overall.
 function findForStatus(apps: Application[], key: string, date: string): Application | undefined {
   const same = apps.filter((a) => a.companyKey === key).sort((a, b) => time(b.appliedAt) - time(a.appliedAt))
